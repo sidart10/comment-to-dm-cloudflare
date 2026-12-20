@@ -476,7 +476,7 @@ async function main(): Promise<void> {
   if (branchRes.code !== 0) {
     stop({
       stop: 'This copy is not on a branch right now, so there is nothing to merge the update into.',
-      hint: 'Switch back to your branch (usually master or main), then run npm run update again:\n  git checkout master',
+      hint: 'Switch back to your branch (usually master or main), then run npm run update again:\n  git checkout main',
     });
   }
   const branch = branchRes.out.trim();
@@ -536,7 +536,7 @@ async function main(): Promise<void> {
     if (!startingPoint) {
       stop({
         stop: 'Could not find any version of the official repository to compare your copy with.',
-        hint: 'Open an issue at https://github.com/CharanMN7/ig-comment-dm/issues and paste this output.',
+        hint: 'Open an issue at https://github.com/content-studio-marketplace/comment-to-dm-cloudflare/issues and paste this output.',
       });
     }
     base = startingPoint.sha;

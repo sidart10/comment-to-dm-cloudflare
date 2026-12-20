@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, sep } from 'node:path';
 import { after, before, describe, it } from 'node:test';
@@ -89,7 +89,7 @@ const plain = (text: string): string => text.replace(/\x1b\[[0-9;]*m/g, '');
 describe('wranglerBin', () => {
   let dir = '';
   before(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ig-wrangler-'));
+    dir = realpathSync(mkdtempSync(join(tmpdir(), 'ig-wrangler-')));
   });
   after(() => rmSync(dir, { recursive: true, force: true }));
 

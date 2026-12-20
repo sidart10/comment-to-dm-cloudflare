@@ -53,10 +53,10 @@ describe('parseArgs', () => {
 
 describe('sameRepo', () => {
   it('treats the HTTPS and SSH spellings of one repository as the same', () => {
-    assert.equal(sameRepo('https://github.com/CharanMN7/ig-comment-dm.git', OFFICIAL_REPO), true);
-    assert.equal(sameRepo('https://github.com/charanmn7/ig-comment-dm', OFFICIAL_REPO), true);
-    assert.equal(sameRepo('git' + '@' + 'github.com:CharanMN7/ig-comment-dm.git', OFFICIAL_REPO), true);
-    assert.equal(sameRepo('ssh://git' + '@' + 'github.com/CharanMN7/ig-comment-dm.git/', OFFICIAL_REPO), true);
+    assert.equal(sameRepo('https://github.com/content-studio-marketplace/comment-to-dm-cloudflare.git', OFFICIAL_REPO), true);
+    assert.equal(sameRepo('https://github.com/content-studio-marketplace/comment-to-dm-cloudflare', OFFICIAL_REPO), true);
+    assert.equal(sameRepo('git' + '@' + 'github.com:content-studio-marketplace/comment-to-dm-cloudflare.git', OFFICIAL_REPO), true);
+    assert.equal(sameRepo('ssh://git' + '@' + 'github.com/content-studio-marketplace/comment-to-dm-cloudflare.git/', OFFICIAL_REPO), true);
   });
 
   it('tells a fork or a Deploy button copy apart from the official repository', () => {
@@ -238,7 +238,7 @@ describe('decideMode', () => {
     originIsOfficial: true,
     cloudflareImport: false,
     wranglerLoggedIn: true,
-    branch: 'master',
+    branch: 'main',
     ...over,
   });
   const fork = { origin: 'git' + '@' + 'github.com:me/copy.git', originIsOfficial: false };
@@ -290,21 +290,21 @@ describe('conflictMessage', () => {
       files: ['src/index.ts', 'README.md'],
       goneUpstream: [],
       mode: 'deploy',
-      branch: 'master',
+      branch: 'main',
       stashFirst: false,
     });
     assert.match(stop, /changes lines you have also changed/);
     assert.match(hint, /  src\/index.ts\n  README.md/);
     assert.match(hint, /Your edits to them are the cause/);
-    assert.match(hint, /git checkout upstream\/master -- src\/index.ts README.md/);
-    assert.match(hint, /git merge upstream\/master/);
+    assert.match(hint, /git checkout upstream\/main -- src\/index.ts README.md/);
+    assert.match(hint, /git merge upstream\/main/);
     assert.match(hint, /npm ci\n  npm run deploy$/);
     assert.doesNotMatch(hint, /git stash/);
   });
 
   it('removes files the new version deleted instead of checking them out', () => {
-    const { hint } = conflictMessage({ files: ['a.ts', 'old.ts'], goneUpstream: ['old.ts'], mode: 'deploy', branch: 'master', stashFirst: false });
-    assert.match(hint, /git checkout upstream\/master -- a.ts\n/);
+    const { hint } = conflictMessage({ files: ['a.ts', 'old.ts'], goneUpstream: ['old.ts'], mode: 'deploy', branch: 'main', stashFirst: false });
+    assert.match(hint, /git checkout upstream\/main -- a.ts\n/);
     assert.match(hint, /git rm old.ts/);
   });
 
@@ -323,18 +323,18 @@ describe('conflictMessage', () => {
       files: ['src/index.ts'],
       goneUpstream: [],
       mode: 'deploy',
-      branch: 'master',
+      branch: 'main',
       stashFirst: false,
       recordFirst: 'abc1234',
     });
     assert.doesNotMatch(hint, /Your edits to them are the cause/);
     assert.match(hint, /did not exactly match an official version/);
-    assert.match(hint, /git merge -s ours --allow-unrelated-histories -m "Record where this copy started" abc1234\n  git merge upstream\/master/);
+    assert.match(hint, /git merge -s ours --allow-unrelated-histories -m "Record where this copy started" abc1234\n  git merge upstream\/main/);
   });
 
   it('sets an uncommitted database_id aside around a merge by hand', () => {
-    const { hint } = conflictMessage({ files: ['src/a.ts'], goneUpstream: [], mode: 'deploy', branch: 'master', stashFirst: true });
-    assert.match(hint, /  git stash\n  git merge upstream\/master\n[\s\S]*git commit --no-edit\n  git stash pop\n  npm ci\n  npm run deploy$/);
+    const { hint } = conflictMessage({ files: ['src/a.ts'], goneUpstream: [], mode: 'deploy', branch: 'main', stashFirst: true });
+    assert.match(hint, /  git stash\n  git merge upstream\/main\n[\s\S]*git commit --no-edit\n  git stash pop\n  npm ci\n  npm run deploy$/);
   });
 });
 
@@ -446,7 +446,7 @@ describe('npm run update, end to end', () => {
     const made = join(dir, `button-${n}`);
     mkdirSync(made);
     sh(made, ['init', '-q', '-b', 'main']);
-    sh(made, ['fetch', '-q', join(dir, 'v1.git'), 'master']);
+    sh(made, ['fetch', '-q', join(dir, 'v1.git'), 'main']);
     sh(made, ['read-tree', '--reset', '-u', 'FETCH_HEAD']);
     write(join(made, 'wrangler.toml'), withDatabaseId(WRANGLER_V1, 'c0ffee00'));
     sh(made, ['add', '.']);
@@ -482,7 +482,7 @@ describe('npm run update, end to end', () => {
     // everyone below copied it.
     const work = join(dir, 'work');
     mkdirSync(work);
-    sh(work, ['init', '-q', '-b', 'master']);
+    sh(work, ['init', '-q', '-b', 'main']);
     for (const name of ['update.ts', 'update-lib.ts', 'wrangler.ts']) {
       mkdirSync(join(work, 'scripts'), { recursive: true });
       copyFileSync(join(SCRIPTS, name), join(work, 'scripts', name));
@@ -582,7 +582,7 @@ describe('npm run update, end to end', () => {
     assert.match(out, /changes lines you have also changed/);
     assert.match(out, /  src\/index\.ts\n/);
     assert.match(out, /Your edits to them are the cause/);
-    assert.match(out, /git checkout upstream\/master -- src\/index\.ts/);
+    assert.match(out, /git checkout upstream\/main -- src\/index\.ts/);
     assert.equal(head(copy), mine);
     assert.equal(sh(copy, ['status', '--porcelain']), '');
     assert.equal(existsSync(join(copy, '.git/MERGE_HEAD')), false);
@@ -734,7 +734,7 @@ describe('npm run update, end to end', () => {
     before(() => {
       graft = join(dir, 'graft-work');
       mkdirSync(join(graft, 'scripts'), { recursive: true });
-      sh(graft, ['init', '-q', '-b', 'master']);
+      sh(graft, ['init', '-q', '-b', 'main']);
       for (const name of ['update.ts', 'update-lib.ts', 'wrangler.ts']) copyFileSync(join(SCRIPTS, name), join(graft, 'scripts', name));
       write(join(graft, 'package.json'), '{ "name": "fixture", "private": true, "type": "module" }\n');
       write(join(graft, 'wrangler.toml'), WRANGLER_V1);
@@ -771,7 +771,7 @@ describe('npm run update, end to end', () => {
     const zipCopy = (tag: string, edit?: (path: string) => void): string => {
       const zip = join(dir, `zip-${tag}-${n}`);
       mkdirSync(zip);
-      sh(zip, ['init', '-q', '-b', 'master']);
+      sh(zip, ['init', '-q', '-b', 'main']);
       sh(zip, ['fetch', '-q', graft, `refs/tags/${tag}`]);
       sh(zip, ['read-tree', '--reset', '-u', 'FETCH_HEAD']);
       edit?.(zip);
@@ -842,7 +842,7 @@ describe('npm run update, end to end', () => {
     assert.equal(code, 1, out);
     assert.match(out, /not a git repository/);
     assert.match(out, /ZIP/);
-    assert.match(out, /archive\/refs\/heads\/master\.zip/);
+    assert.match(out, /archive\/refs\/heads\/main\.zip/);
     assert.match(out, /git init/);
   });
 });

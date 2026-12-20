@@ -111,7 +111,7 @@ function checkSecrets(): void {
 }
 
 function d1Query(sql: string): string | null {
-  const res = wrangler(['d1', 'execute', 'ig-comment-dm', '--remote', '--json', `--command=${sql}`]);
+  const res = wrangler(['d1', 'execute', 'comment-to-dm', '--remote', '--json', `--command=${sql}`]);
   return res.code === 0 ? res.out : null;
 }
 

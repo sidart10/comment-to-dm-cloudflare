@@ -200,7 +200,7 @@ async function main(): Promise<void> {
     die(
       'The deploy succeeded but no Worker URL could be read from the output.',
       'Copy the https://…workers.dev URL printed above, then carry on from "Create the tables" in\n' +
-        'https://charanmn7.github.io/ig-comment-dm/docs/setup/#deploying-by-hand',
+        'https://github.com/content-studio-marketplace/comment-to-dm-cloudflare#manual-deploy',
     );
   }
   ok(`Deployed to ${BOLD}${url}${RESET}`);

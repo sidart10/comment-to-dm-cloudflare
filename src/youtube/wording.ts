@@ -60,7 +60,7 @@ export function youtubeWordingWarnings(w: YoutubeWording, link: string, duration
   const out: string[] = [];
   const bare = w.replies.some((r) => BARE_URL.test(r));
   if (w.short && bare) {
-    out.push("This leg is a Short, and links in Shorts comments don't click. Point the replies to the link on the channel profile, or a domain people can type (like example.com/guide), instead of a https:// address.");
+    out.push("This leg is a Short, and links in Shorts comments don't click. Point the replies to the link on the channel profile, or a domain people can type (like creator-guides.org/guide), instead of a https:// address.");
   }
   if (!w.short && durationSeconds !== null && durationSeconds <= SHORT_MAX_SECONDS && bare) {
     out.push(`This video is ${String(durationSeconds)} seconds long, so it may be a Short, where comment links don't click. If it is, set wording.youtube.short to true and point to the profile link or a typed domain.`);

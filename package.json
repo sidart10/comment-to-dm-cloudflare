@@ -29,19 +29,20 @@
     "@msw/cloudflare": "0.2.0",
     "msw": "3.0.3",
     "typescript": "^7.0.2",
-    "vitest": "5.0.5",
-    "wrangler": "^4.153.0"
+    "vitest": "^5.0.5",
+    "wrangler": "^4.153.0",
+    "vite": "^8.3.5"
   },
   "description": "Self-hosted Comment-to-DM automation on a single Cloudflare Worker + D1",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sidart10/comment-to-dm-cloudflare.git"
+    "url": "git+https://github.com/content-studio-marketplace/comment-to-dm-cloudflare.git"
   },
   "bugs": {
-    "url": "https://github.com/sidart10/comment-to-dm-cloudflare/issues"
+    "url": "https://github.com/content-studio-marketplace/comment-to-dm-cloudflare/issues"
   },
-  "homepage": "https://github.com/sidart10/comment-to-dm-cloudflare#readme",
+  "homepage": "https://github.com/content-studio-marketplace/comment-to-dm-cloudflare#readme",
   "engines": {
     "node": ">=22.13"
   },
@@ -57,11 +58,15 @@
         "secret": true
       },
       "META_APP_ID": {
-        "description": "Meta Developer App ID for Instagram Login",
+        "description": "Meta Developer Instagram App ID for Instagram Login",
         "secret": true
       },
       "META_APP_SECRET": {
-        "description": "Meta Developer App Secret",
+        "description": "Meta Developer Instagram App Secret",
+        "secret": true
+      },
+      "FACEBOOK_APP_SECRET": {
+        "description": "Facebook App Secret (App settings -> Basic) used by Meta to sign live webhook payloads",
         "secret": true
       },
       "WEBHOOK_VERIFY_TOKEN": {
