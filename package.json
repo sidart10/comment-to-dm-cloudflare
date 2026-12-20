@@ -1,0 +1,94 @@
+{
+  "name": "comment-to-dm",
+  "version": "0.5.0",
+  "type": "module",
+  "scripts": {
+    "setup": "node --experimental-strip-types scripts/setup.ts",
+    "doctor": "node --experimental-strip-types scripts/doctor.ts",
+    "update": "node --experimental-strip-types scripts/update.ts",
+    "dev": "wrangler dev --port 8787",
+    "deploy": "npm run db:migrate && wrangler deploy",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:list": "wrangler d1 migrations list DB --remote",
+    "db:migrate:list:local": "wrangler d1 migrations list DB --local",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "node --experimental-strip-types --test scripts/test-unit.ts scripts/test-update.ts scripts/test-setup.ts",
+    "test:integration": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test",
+    "selftest": "node --experimental-strip-types scripts/selftest.ts",
+    "keys": "node --experimental-strip-types scripts/keys.ts",
+    "icons": "node --experimental-strip-types scripts/icons.ts"
+  },
+  "dependencies": {
+    "hono": "^4.13.13"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.4.8",
+    "@cloudflare/workers-types": "^5.20260905.1",
+    "@msw/cloudflare": "0.2.0",
+    "msw": "3.0.3",
+    "typescript": "^7.0.2",
+    "vitest": "^5.0.5",
+    "wrangler": "^4.153.0",
+    "vite": "^8.3.5"
+  },
+  "description": "Self-hosted Comment-to-DM automation on a single Cloudflare Worker + D1",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sidart10/comment-to-dm-cloudflare.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sidart10/comment-to-dm-cloudflare/issues"
+  },
+  "homepage": "https://github.com/sidart10/comment-to-dm-cloudflare#readme",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "workerd@1.20261023.1": true,
+    "fsevents@2.3.3": true
+  },
+  "cloudflare": {
+    "bindings": {
+      "AGENT_API_TOKEN": {
+        "description": "Bearer token for Content Studio CLI and agent rule management",
+        "secret": true
+      },
+      "META_APP_ID": {
+        "description": "Meta Developer Instagram App ID for Instagram Login",
+        "secret": true
+      },
+      "META_APP_SECRET": {
+        "description": "Meta Developer Instagram App Secret",
+        "secret": true
+      },
+      "FACEBOOK_APP_SECRET": {
+        "description": "Facebook App Secret (App settings -> Basic) used by Meta to sign live webhook payloads",
+        "secret": true
+      },
+      "WEBHOOK_VERIFY_TOKEN": {
+        "description": "Random verify token for Instagram webhook setup",
+        "secret": true
+      },
+      "TOKEN_ENCRYPTION_KEY": {
+        "description": "32-byte base64 key used to encrypt OAuth tokens stored in D1",
+        "secret": true
+      },
+      "SESSION_SIGNING_KEY": {
+        "description": "Separate 32-byte base64 key used to sign admin sessions",
+        "secret": true
+      },
+      "ADMIN_URL_SECRET": {
+        "description": "Random URL slug secret protecting the admin dashboard",
+        "secret": true
+      },
+      "PUBLIC_BASE_URL": {
+        "description": "Public https:// URL of your deployed Comment-to-DM Worker",
+        "secret": false
+      }
+    }
+  }
+}

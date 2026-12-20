@@ -1,0 +1,18 @@
+name = "comment-to-dm"
+main = "src/index.ts"
+compatibility_date = "2026-08-14"
+# Do not enable nodejs_compat. Web Crypto (crypto.subtle) only.
+# Do not set [limits] cpu_ms -- that is paid Workers only and deploy fails on Free.
+
+# No database_id on purpose. The first `wrangler deploy` creates a D1 database
+# with this name (or reuses one that already has it), and later deploys,
+# `wrangler d1` commands, and local Vitest runs look it up by name so a fresh
+# clone deploys and tests with no manual UUID edits.
+[[d1_databases]]
+binding = "DB"
+database_name = "comment-to-dm"
+migrations_dir = "migrations"
+
+# Daily maintenance (token refresh + retention) and minute queue/poll cron triggers.
+[triggers]
+crons = ["0 3 * * *", "* * * * *"]
