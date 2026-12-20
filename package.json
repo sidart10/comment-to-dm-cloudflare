@@ -24,7 +24,7 @@
     "hono": "^4.13.13"
   },
   "devDependencies": {
-    "@cloudflare/vitest-plugin": "1.4.8",
+    "@cloudflare/vitest-plugin": "1.12.1",
     "@cloudflare/workers-types": "^5.20260905.1",
     "@msw/cloudflare": "0.2.0",
     "msw": "3.0.3",
