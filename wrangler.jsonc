@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "comment-to-dm",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-14",
+  // Do not enable nodejs_compat (Web Crypto only) and do not set limits.cpu_ms (Workers Free compatible).
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "comment-to-dm",
+      "database_id": "YOUR_D1_DATABASE_ID",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Daily maintenance (token refresh + retention) and minute queue/poll cron triggers.
+  "triggers": {
+    "crons": ["0 3 * * *", "* * * * *"]
+  }
+}
